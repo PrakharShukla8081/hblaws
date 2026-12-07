@@ -7,6 +7,9 @@ import { AttorneyPhoto } from '@/components/shared/AttorneyPhoto';
 import { AssociateCard } from '@/components/shared/AssociateCard';
 import { FadeIn, StaggerGroup } from '@/components/shared/Animations';
 import { SectionLabel } from '@/components/shared/SectionLabel';
+import { JsonLd } from '@/components/shared/JsonLd';
+import { breadcrumbSchema, personSchema } from '@/lib/schema';
+import { siteName } from '@/lib/site';
 import { Button } from '@/components/ui/button';
 import { associates, contactEmail, offices } from '@/lib/data';
 
@@ -20,8 +23,9 @@ export function generateMetadata({ params }: Props): Metadata {
   const a = associates.find((x) => x.slug === params.slug);
   if (!a) return { title: 'Attorney not found' };
   return {
-    title: `${a.name} \u2014 ${a.title}`,
+    title: `${a.name} \u2014 ${a.title} | ${siteName}`,
     description: a.bio,
+    alternates: { canonical: `/attorneys/${a.slug}` },
   };
 }
 
@@ -34,6 +38,14 @@ export default function AttorneyPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={personSchema(attorney)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Attorneys', path: '/attorneys' },
+          { name: attorney.name, path: `/attorneys/${attorney.slug}` },
+        ])}
+      />
       <PageHero title={attorney.name} subtitle={attorney.title} />
 
       <section className="section-pad">
@@ -62,7 +74,7 @@ export default function AttorneyPage({ params }: Props) {
               <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">
                 {attorney.name}
               </h2>
-              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-accent">
+              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-accent-ink">
                 {attorney.title}
               </p>
               <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">

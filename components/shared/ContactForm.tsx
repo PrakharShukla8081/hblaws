@@ -94,7 +94,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       {showHeading && (
         <div className="mb-2">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">
             Booking an Appointment
           </p>
           <h3 className="mt-1 font-display text-2xl font-bold text-primary">

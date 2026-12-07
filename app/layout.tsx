@@ -1,6 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter, Sora } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { StickyContactBar } from '@/components/layout/StickyContactBar';
@@ -12,17 +12,26 @@ import { MotionProvider } from '@/components/shared/MotionProvider';
 import { PageTransition } from '@/components/shared/PageTransition';
 import { SmoothScrollProvider } from '@/components/shared/SmoothScrollProvider';
 import { ScrollProgress } from '@/components/shared/ScrollProgress';
+import { JsonLd } from '@/components/shared/JsonLd';
+import { organizationSchema } from '@/lib/schema';
+import { siteName, siteUrl } from '@/lib/site';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const sora = Sora({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter-latin-wght-normal.woff2',
+  variable: '--font-body',
+  weight: '100 900',
+  display: 'swap',
+});
+const sora = localFont({
+  src: './fonts/sora-latin-wght-normal.woff2',
   variable: '--font-display',
-  weight: ['600', '700', '800'],
+  weight: '100 800',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hblaws.com'),
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: '/' },
   title: {
     default: 'H&B Legal and Consultant — Attorneys Fighting For Your Justice',
     template: '%s | H&B Legal and Consultant',
@@ -43,7 +52,10 @@ export const metadata: Metadata = {
       'A full-service boutique law firm with representation before District Courts, Tribunals, High Courts, and the Supreme Court of India.',
     type: 'website',
     locale: 'en_IN',
+    siteName,
+    url: siteUrl,
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({
@@ -66,12 +78,19 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased pb-14 md:pb-0">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-foreground"
+        >
+          Skip to main content
+        </a>
+        <JsonLd data={organizationSchema()} />
         <MotionProvider>
           <SmoothScrollProvider>
             <ThemeProvider>
               <ScrollProgress />
             <Header />
-            <main>
+            <main id="main-content" tabIndex={-1} className="outline-none">
               <PageTransition>{children}</PageTransition>
             </main>
             <Footer />

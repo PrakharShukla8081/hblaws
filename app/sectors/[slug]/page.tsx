@@ -7,6 +7,9 @@ import { PageHero } from '@/components/shared/PageHero';
 import { ServiceCard } from '@/components/shared/ServiceCard';
 import { FadeIn, StaggerGroup } from '@/components/shared/Animations';
 import { SectionLabel } from '@/components/shared/SectionLabel';
+import { JsonLd } from '@/components/shared/JsonLd';
+import { breadcrumbSchema } from '@/lib/schema';
+import { siteName } from '@/lib/site';
 import { Button } from '@/components/ui/button';
 import { services } from '@/lib/data';
 
@@ -21,8 +24,9 @@ export function generateMetadata({ params }: Props): Metadata {
   const s = services.find((x) => x.slug === params.slug);
   if (!s) return { title: 'Sector not found' };
   return {
-    title: `${s.title} \u2014 Sectors`,
+    title: `${s.title} \u2014 Sectors | ${siteName}`,
     description: s.description,
+    alternates: { canonical: `/sectors/${s.slug}` },
   };
 }
 
@@ -35,6 +39,13 @@ export default function SectorPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Sectors', path: '/sectors' },
+          { name: sector.title, path: `/sectors/${sector.slug}` },
+        ])}
+      />
       <PageHero title={sector.title} subtitle="Sectors" />
 
       <section className="section-pad">

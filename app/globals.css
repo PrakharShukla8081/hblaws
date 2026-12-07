@@ -26,7 +26,7 @@
     --destructive: 0 65% 45%;
     --destructive-foreground: 0 0% 97%;
     --border: 40 10% 85%;
-    --input: 40 10% 85%;
+    --input: 40 10% 52%;
     --ring: 36 38% 62%;
     --radius: 0.75rem;
 
@@ -35,6 +35,8 @@
     --chart-3: 0 0% 40%;
     --chart-4: 40 10% 65%;
     --chart-5: 40 10% 85%;
+  
+    --accent-ink: 36 60% 32%;
   }
 
   [data-palette='navy'] {
@@ -49,16 +51,18 @@
     --secondary: 38 45% 55%;
     --secondary-foreground: 220 20% 12%;
     --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 48%;
+    --muted-foreground: 0 0% 34%;
     --accent: 210 55% 18%;
     --accent-foreground: 0 0% 97%;
     --destructive: 0 65% 45%;
     --destructive-foreground: 0 0% 97%;
     --border: 0 0% 88%;
-    --input: 0 0% 88%;
+    --input: 0 0% 55%;
     --ring: 210 55% 18%;
     --gold: 38 45% 55%;
     --radius: 0.5rem;
+  
+    --accent-ink: 210 55% 18%;
   }
 
   [data-palette='navy'].dark {
@@ -79,9 +83,11 @@
     --destructive: 0 55% 55%;
     --destructive-foreground: 0 0% 97%;
     --border: 210 20% 20%;
-    --input: 210 20% 20%;
+    --input: 210 20% 42%;
     --ring: 38 45% 55%;
     --gold: 38 45% 55%;
+  
+    --accent-ink: 38 45% 55%;
   }
 
   [data-palette='mono'] {
@@ -102,9 +108,11 @@
     --destructive: 0 0% 25%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 85%;
-    --input: 0 0% 85%;
+    --input: 0 0% 54%;
     --ring: 0 0% 4%;
     --radius: 0rem;
+  
+    --accent-ink: 0 0% 4%;
   }
 
   [data-palette='mono'].dark {
@@ -125,8 +133,10 @@
     --destructive: 0 0% 75%;
     --destructive-foreground: 0 0% 4%;
     --border: 0 0% 20%;
-    --input: 0 0% 20%;
+    --input: 0 0% 40%;
     --ring: 0 0% 98%;
+  
+    --accent-ink: 0 0% 98%;
   }
 
   [data-palette='maroon'] {
@@ -141,15 +151,17 @@
     --secondary: 40 25% 88%;
     --secondary-foreground: 20 15% 15%;
     --muted: 40 20% 89%;
-    --muted-foreground: 20 10% 42%;
+    --muted-foreground: 20 10% 38%;
     --accent: 38 40% 50%;
     --accent-foreground: 20 15% 15%;
     --destructive: 0 55% 40%;
     --destructive-foreground: 40 30% 96%;
     --border: 35 20% 82%;
-    --input: 35 20% 82%;
+    --input: 35 20% 50%;
     --ring: 38 40% 50%;
     --radius: 0.5rem;
+  
+    --accent-ink: 38 60% 32%;
   }
 
   [data-palette='maroon'].dark {
@@ -170,8 +182,10 @@
     --destructive: 0 50% 55%;
     --destructive-foreground: 40 25% 92%;
     --border: 20 15% 22%;
-    --input: 20 15% 22%;
+    --input: 20 15% 43%;
     --ring: 38 40% 50%;
+  
+    --accent-ink: 38 40% 50%;
   }
 }
 
