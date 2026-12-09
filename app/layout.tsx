@@ -14,7 +14,7 @@ import { SmoothScrollProvider } from '@/components/shared/SmoothScrollProvider';
 import { ScrollProgress } from '@/components/shared/ScrollProgress';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { organizationSchema } from '@/lib/schema';
-import { siteName, siteUrl } from '@/lib/site';
+import { allowIndexing, siteName, siteUrl } from '@/lib/site';
 
 const inter = localFont({
   src: './fonts/inter-latin-wght-normal.woff2',
@@ -56,6 +56,7 @@ export const metadata: Metadata = {
     url: siteUrl,
   },
   twitter: { card: 'summary_large_image' },
+    robots: allowIndexing ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({
