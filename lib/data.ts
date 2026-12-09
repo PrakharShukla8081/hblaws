@@ -6,6 +6,7 @@ export type ServiceItem = {
 };
 
 export type PracticeArea = {
+  slug: string;
   title: string;
   icon: string;
 };
@@ -119,23 +120,23 @@ export const services: ServiceItem[] = [
 ];
 
 export const practiceAreas: PracticeArea[] = [
-  { title: 'Family Law', icon: 'HeartPulse' },
-  { title: 'Business Law', icon: 'Briefcase' },
-  { title: 'Insurance Law', icon: 'ShieldCheck' },
-  { title: 'Criminal Law', icon: 'Gavel' },
-  { title: 'Drug Offenses', icon: 'Pill' },
-  { title: 'Fire Accident', icon: 'Flame' },
-  { title: 'Employment Law', icon: 'Users' },
-  { title: 'Property Law', icon: 'Building2' },
-  { title: 'Economic Offences', icon: 'Coins' },
-  { title: 'Arbitration', icon: 'Handshake' },
-  { title: 'Service Matters', icon: 'FileText' },
-  { title: 'Taxation', icon: 'Receipt' },
-  { title: 'Intellectual Property', icon: 'Copyright' },
-  { title: 'Constitutional Matters', icon: 'Scale' },
-  { title: 'Debt Recovery', icon: 'Landmark' },
-  { title: 'Oppression & Mismanagement', icon: 'ShieldAlert' },
-  { title: 'Insolvency & Company Law', icon: 'Building2' },
+  { slug: 'family-law', title: 'Family Law', icon: 'HeartPulse' },
+  { slug: 'business-law', title: 'Business Law', icon: 'Briefcase' },
+  { slug: 'insurance-law', title: 'Insurance Law', icon: 'ShieldCheck' },
+  { slug: 'criminal-law', title: 'Criminal Law', icon: 'Gavel' },
+  { slug: 'drug-offenses', title: 'Drug Offenses', icon: 'Pill' },
+  { slug: 'fire-accident', title: 'Fire Accident', icon: 'Flame' },
+  { slug: 'employment-law', title: 'Employment Law', icon: 'Users' },
+  { slug: 'property-law', title: 'Property Law', icon: 'Building2' },
+  { slug: 'economic-offences', title: 'Economic Offences', icon: 'Coins' },
+  { slug: 'arbitration', title: 'Arbitration', icon: 'Handshake' },
+  { slug: 'service-matters', title: 'Service Matters', icon: 'FileText' },
+  { slug: 'taxation', title: 'Taxation', icon: 'Receipt' },
+  { slug: 'intellectual-property', title: 'Intellectual Property', icon: 'Copyright' },
+  { slug: 'constitutional-matters', title: 'Constitutional Matters', icon: 'Scale' },
+  { slug: 'debt-recovery', title: 'Debt Recovery', icon: 'Landmark' },
+  { slug: 'oppression-and-mismanagement', title: 'Oppression & Mismanagement', icon: 'ShieldAlert' },
+  { slug: 'insolvency-and-company-law', title: 'Insolvency & Company Law', icon: 'Building2' },
 ];
 
 export const associates: Associate[] = [

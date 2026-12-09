@@ -1,6 +1,7 @@
 'use client';
 
 import * as Icons from 'lucide-react';
+import Link from 'next/link';
 import { PageHero } from '@/components/shared/PageHero';
 import { FadeIn, StaggerGroup, StaggerItem } from '@/components/shared/Animations';
 import { SectionLabel } from '@/components/shared/SectionLabel';
@@ -82,16 +83,18 @@ export default function PracticeAreasPage() {
             {practiceAreas.map((area) => {
               const Icon = (Icons[area.icon as IconName] ?? Icons.Briefcase) as Icons.LucideIcon;
               return (
-                <StaggerItem
-                  key={area.title}
-                  className="group flex items-center gap-3 border border-border bg-card p-4 transition-colors hover:border-primary"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-border bg-background text-primary">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="font-medium text-foreground transition-colors group-hover:text-primary">
-                    {area.title}
-                  </span>
+                <StaggerItem key={area.slug}>
+                  <Link
+                    href={`/practice-areas/${area.slug}`}
+                    className="group flex items-center gap-3 border border-border bg-card p-4 transition-colors hover:border-primary"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-border bg-background text-primary">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="font-medium text-foreground transition-colors group-hover:text-primary">
+                      {area.title}
+                    </span>
+                  </Link>
                 </StaggerItem>
               );
             })}
