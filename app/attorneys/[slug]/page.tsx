@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Mail, Phone } from 'lucide-react';
+import { ArrowLeft, Linkedin, Mail, Phone } from 'lucide-react';
 import { PageHero } from '@/components/shared/PageHero';
 import { AttorneyPhoto } from '@/components/shared/AttorneyPhoto';
 import { AssociateCard } from '@/components/shared/AssociateCard';
@@ -99,6 +99,14 @@ export default function AttorneyPage({ params }: Props) {
                     <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>
                       <Phone className="mr-2 h-4 w-4" />
                       {phone}
+                    </a>
+                  </Button>
+                )}
+                {attorney.linkedin && (
+                  <Button asChild variant="outline" className="border-primary text-primary">
+                    <a href={attorney.linkedin} target="_blank" rel="noopener noreferrer">
+                      <Linkedin className="mr-2 h-4 w-4" />
+                      LinkedIn
                     </a>
                   </Button>
                 )}

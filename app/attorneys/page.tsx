@@ -1,12 +1,24 @@
 'use client';
 
+import { useState } from 'react';
 import { PageHero } from '@/components/shared/PageHero';
 import { AssociateCard } from '@/components/shared/AssociateCard';
 import { StaggerGroup, FadeIn } from '@/components/shared/Animations';
 import { associates } from '@/lib/data';
 import { SectionLabel } from '@/components/shared/SectionLabel';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function AttorneysPage() {
+  const [search, setSearch] = useState('');
+  const normalizedSearch = search.trim().toLowerCase();
+  const filteredAssociates = associates.filter((associate) =>
+    [associate.name, associate.title, associate.bio].some((value) =>
+      value.toLowerCase().includes(normalizedSearch)
+    )
+  );
+
   return (
     <>
       <PageHero
@@ -28,11 +40,39 @@ export default function AttorneysPage() {
             </p>
           </FadeIn>
 
-          <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {associates.map((associate) => (
-              <AssociateCard key={associate.name} associate={associate} />
-            ))}
-          </StaggerGroup>
+          <div className="mx-auto mt-10 max-w-xl">
+            <Label htmlFor="attorney-search">Search attorneys</Label>
+            <Input
+              id="attorney-search"
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              className="mt-2"
+            />
+            <p aria-live="polite" className="mt-2 text-sm text-muted-foreground">
+              {filteredAssociates.length} of {associates.length} attorneys
+            </p>
+          </div>
+
+          {filteredAssociates.length > 0 ? (
+            <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredAssociates.map((associate) => (
+                <AssociateCard key={associate.name} associate={associate} />
+              ))}
+            </StaggerGroup>
+          ) : (
+            <div className="mt-12 text-center">
+              <p className="text-muted-foreground">No attorneys match your search</p>
+              <Button
+                type="button"
+                variant="outline"
+                className="mt-4"
+                onClick={() => setSearch('')}
+              >
+                Clear search
+              </Button>
+            </div>
+          )}
         </div>
       </section>
     </>

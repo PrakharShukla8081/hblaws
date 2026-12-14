@@ -52,3 +52,4 @@ export const practiceDetails: Record<string, { summary: string }> = {
     summary: 'Company law concerns the formation, governance, and operation of companies. Insolvency law concerns legal processes that may apply when a person or business cannot meet its financial obligations.',
   },
 };
+

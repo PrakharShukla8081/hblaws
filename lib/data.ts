@@ -17,6 +17,7 @@ export type Associate = {
   title: string;
   bio: string;
   initials: string;
+  linkedin?: string;
 };
 
 export type Accreditation = {
