@@ -174,3 +174,6 @@ tmp/
 .ai/
 .claude/
 .cursor/
+
+*.zip
+check-scope.ps1
