@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/practice-areas',
     '/sectors',
     '/attorneys',
+    '/careers',
     '/accreditations',
     '/contact',
     '/disclaimer',

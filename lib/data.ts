@@ -319,6 +319,7 @@ export const navLinks = [
 
 export const footerLinks = [
   ...navLinks,
+  { href: '/careers', label: 'Careers' },
   { href: '/accreditations', label: 'Accreditations' },
 ];
 
