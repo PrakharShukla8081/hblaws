@@ -74,3 +74,21 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function articleSchema(article: {
+  title: string;
+  description: string;
+  date: string;
+  category: string;
+  path: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    articleSection: article.category,
+    mainEntityOfPage: `${siteUrl}${article.path}`,
+  };
+}

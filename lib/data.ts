@@ -1,3 +1,5 @@
+import { publishedInsights } from '@/lib/insights';
+
 export type ServiceItem = {
   icon: string;
   title: string;
@@ -310,6 +312,7 @@ export const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/practice-areas', label: 'Practice Areas' },
   { href: '/sectors', label: 'Sectors' },
+  ...(publishedInsights.length > 0 ? [{ href: '/insights', label: 'Insights' }] : []),
   { href: '/attorneys', label: 'Attorneys' },
   { href: '/contact', label: 'Contact' },
 ];
