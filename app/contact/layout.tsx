@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Contact — Get in Touch',
   description:
-    'Contact H&B Legal and Consultant. Offices in Delhi, Noida, and Mumbai. Call, email, or send us a message for a free consultation.',
+    'Contact H&B Legal and Consultant. Offices in Delhi, Noida, and Mumbai. Telephone, email and enquiry form.',
   alternates: { canonical: '/contact' },
 };
 

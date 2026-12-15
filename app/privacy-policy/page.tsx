@@ -40,8 +40,8 @@ export default function PrivacyPolicyPage() {
                   box.
                 </>,
                 <>
-                  <strong>Preferences stored in your browser:</strong> your chosen colour
-                  theme, whether you have acknowledged our disclaimer, and whether you have
+                  <strong>Preferences stored in your browser:</strong> whether you have
+                  acknowledged our disclaimer, and whether you have
                   dismissed the cookie notice. These stay on your device and are not sent to
                   us.
                 </>,

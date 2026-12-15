@@ -2,15 +2,13 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import * as Icons from 'lucide-react';
+import { getIcon } from '@/lib/icons';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ServiceItem } from '@/lib/data';
 import { StaggerItem } from '@/components/shared/Animations';
 
-type IconName = keyof typeof Icons;
-
 export function ServiceCard({ service, href }: { service: ServiceItem; href?: string }) {
-  const Icon = (Icons[service.icon as IconName] ?? Icons.Briefcase) as Icons.LucideIcon;
+  const Icon = getIcon(service.icon);
 
   const content = (
     <Card className="group h-full rounded-xl border-border shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">

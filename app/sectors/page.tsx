@@ -11,7 +11,7 @@ export default function SectorsPage() {
     <>
       <PageHero
         title="Sectors"
-        subtitle="Specialized legal services across the industries we serve, tailored to the needs of each client."
+        subtitle="Industries in which the firm advises and represents clients."
       />
 
       <section className="section-pad">
@@ -22,8 +22,7 @@ export default function SectorsPage() {
               Industries We Serve
             </h2>
             <p className="mt-3 text-muted-foreground">
-              We provide specialized legal services across a wide range of industries and
-              sectors, tailored to meet the unique needs of each client.
+              The firm provides legal services in the following industries and sectors.
             </p>
           </FadeIn>
 

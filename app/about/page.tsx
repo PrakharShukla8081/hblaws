@@ -12,7 +12,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="About"
-        subtitle="A full-service boutique law firm comprising a team of experienced and energetic legal professionals providing high-quality, multi-faceted legal services."
+        subtitle="A full-service boutique law firm with offices in Delhi, Noida and Mumbai."
       />
 
       {/* Firm narrative */}
@@ -27,19 +27,13 @@ export default function AboutPage() {
           <FadeIn delay={0.1}>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-foreground/80">
               <p>
-                H&B Legal and Consultant is a full-service boutique law firm comprising a
-                team of experienced and energetic legal professionals providing
-                high-quality, multi-faceted legal services across a spectrum of complex
-                legal issues. With substantive legal expertise across disciplines,
-                sectors, and industries, and an in-depth understanding of administrative,
-                regulatory, and legislative processes, we offer clients a single-point
-                solution.
+                H&B Legal and Consultant is a full-service boutique law firm with offices in
+                Delhi, Noida and Mumbai. Its work covers litigation, dispute resolution and
+                advisory matters across civil, criminal, corporate and commercial law.
               </p>
               <p>
-                The firm&apos;s expertise, coupled with effective, timely, and practical
-                solutions, is what predominantly draws clients to us. Our vision is to
-                provide continued excellent solutions as a full-service law firm, keeping
-                clients regularly informed about legal developments.
+                The firm aims to give clear, practical advice and to keep clients informed about
+                their matters and about relevant legal developments.
               </p>
               <p>
                 We handle matters before District Courts, Judicial and Quasi-Judicial
@@ -56,17 +50,17 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl px-4 md:px-8">
           <Tabs defaultValue="firm" className="w-full">
             <TabsList className="grid w-full grid-cols-3 h-auto">
-              <TabsTrigger value="firm" className="py-3 text-xs md:text-sm">
-                <Building2 className="mr-1.5 h-4 w-4" />
-                <span className="hidden sm:inline">The Firm</span>
+              <TabsTrigger value="firm" className="h-full whitespace-normal px-2 py-3 text-xs leading-snug md:text-sm">
+                <Building2 className="mr-1.5 hidden h-4 w-4 sm:block" />
+                <span>The Firm</span>
               </TabsTrigger>
-              <TabsTrigger value="approach" className="py-3 text-xs md:text-sm">
-                <Target className="mr-1.5 h-4 w-4" />
-                <span className="hidden sm:inline">Approach & Goals</span>
+              <TabsTrigger value="approach" className="h-full whitespace-normal px-2 py-3 text-xs leading-snug md:text-sm">
+                <Target className="mr-1.5 hidden h-4 w-4 sm:block" />
+                <span>Approach & Goals</span>
               </TabsTrigger>
-              <TabsTrigger value="litigation" className="py-3 text-xs md:text-sm">
-                <Gavel className="mr-1.5 h-4 w-4" />
-                <span className="hidden sm:inline">Litigation & Dispute</span>
+              <TabsTrigger value="litigation" className="h-full whitespace-normal px-2 py-3 text-xs leading-snug md:text-sm">
+                <Gavel className="mr-1.5 hidden h-4 w-4 sm:block" />
+                <span>Litigation & Dispute</span>
               </TabsTrigger>
             </TabsList>
 
@@ -80,30 +74,24 @@ export default function AboutPage() {
                     </h3>
                     <div className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/80 md:text-base">
                       <p>
-                        H&B Legal and Consultant was established with the vision of
-                        providing comprehensive, practical, and result-oriented legal
-                        services. As a full-service boutique firm, we combine deep sector
-                        knowledge with a personalized approach to each client engagement.
+                        H&B Legal and Consultant is a full-service boutique law firm.
                       </p>
                       <p>
-                        Our team brings together decades of combined experience across
-                        civil, criminal, corporate, and commercial practice areas. We
-                        represent individuals, corporations, government bodies, and
+                        The firm practises in civil, criminal, corporate and commercial law. We represent individuals, corporations, government bodies, and
                         non-profit organizations before courts and tribunals at every
                         level of the Indian judicial system.
                       </p>
                       <p>
-                        What sets us apart is our commitment to understanding each
-                        client&apos;s unique circumstances and crafting tailored legal
-                        strategies that align with their objectives.
+                        We begin by understanding the facts and documents of a matter and the
+                        client&apos;s objectives, and then advise on the options available in law.
                       </p>
                     </div>
                     <div className="mt-6 grid gap-3 sm:grid-cols-2">
                       {[
-                        'Single-point legal solution',
-                        'Multi-disciplinary expertise',
-                        'Personalized client approach',
-                        'Result-oriented strategies',
+                        'Civil and commercial law',
+                        'Criminal law',
+                        'Corporate and regulatory law',
+                        'Alternate dispute resolution',
                       ].map((item) => (
                         <div
                           key={item}
@@ -130,30 +118,24 @@ export default function AboutPage() {
                     <div className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/80 md:text-base">
                       <p>
                         Our approach is rooted in a thorough understanding of each
-                        client&apos;s business, industry, and specific legal challenge. We
-                        believe that effective legal representation requires more than
-                        just knowledge of the law — it demands strategic thinking,
-                        commercial awareness, and a commitment to achieving the best
-                        possible outcome.
+                        client&apos;s business, industry, and specific legal challenge. We consider the legal position together with its commercial and practical
+                        effect.
                       </p>
                       <p>
-                        We prioritize proactive communication, keeping clients informed at
-                        every stage of their matter. Our goal is to resolve disputes
-                        efficiently while protecting our clients&apos; interests and
-                        minimizing risk.
+                        We keep clients informed at each stage of their matter and explain the steps,
+                        documents and timelines involved.
                       </p>
                       <p>
-                        Our vision is to provide continued excellent solutions as a
-                        full-service law firm, keeping clients regularly informed about
-                        legal developments that may impact their interests.
+                        Our goal is to assist clients in resolving disputes through the appropriate
+                        forum, whether by negotiation, mediation, arbitration or litigation.
                       </p>
                     </div>
                     <div className="mt-6 grid gap-3 sm:grid-cols-2">
                       {[
-                        'Strategic legal thinking',
-                        'Commercial awareness',
-                        'Proactive client communication',
-                        'Risk-minimizing solutions',
+                        'Review of facts and documents',
+                        'Advice on legal options',
+                        'Regular updates to clients',
+                        'Choice of appropriate forum',
                       ].map((item) => (
                         <div
                           key={item}
@@ -185,16 +167,12 @@ export default function AboutPage() {
                         civil, criminal, corporate, and commercial disputes.
                       </p>
                       <p>
-                        Beyond traditional litigation, we emphasize alternate dispute
-                        resolution methods — including arbitration, mediation, and
-                        conciliation — to achieve efficient and cost-effective outcomes
-                        for our clients. We pre-empt disputes through meticulous
-                        documentation and strategic ADR recourse.
+                        The firm also advises on alternate dispute resolution, including arbitration,
+                        mediation and conciliation, and on documentation intended to reduce the
+                        risk of disputes.
                       </p>
                       <p>
-                        Our advocates have appeared in over 2000 cases before the Supreme
-                        Court and regularly represent clients before the Delhi High
-                        Court, Allahabad High Court, and various specialized tribunals
+                        Our advocates appear before the Supreme Court, the Delhi High Court, Allahabad High Court, and various specialized tribunals
                         including NCLT, NCLAT, DRT, and consumer forums.
                       </p>
                     </div>

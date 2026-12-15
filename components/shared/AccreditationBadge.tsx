@@ -1,14 +1,13 @@
 'use client';
 
-import * as Icons from 'lucide-react';
+import { Award } from 'lucide-react';
+import { getIcon } from '@/lib/icons';
 import { Card, CardContent } from '@/components/ui/card';
 import type { Accreditation } from '@/lib/data';
 import { StaggerItem } from '@/components/shared/Animations';
 
-type IconName = keyof typeof Icons;
-
 export function AccreditationBadge({ accreditation }: { accreditation: Accreditation }) {
-  const Icon = (Icons[accreditation.icon as IconName] ?? Icons.Award) as Icons.LucideIcon;
+  const Icon = getIcon(accreditation.icon, Award);
 
   return (
     <StaggerItem>

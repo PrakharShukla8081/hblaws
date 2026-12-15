@@ -3,14 +3,14 @@ import { CalendarCheck, MessageCircle, Phone } from 'lucide-react';
 import { offices, whatsappNumber } from '@/lib/data';
 
 /**
- * Mobile-only bar fixed to the bottom of the screen: Call, WhatsApp, Book Consultation.
+ * Mobile-only bar fixed to the bottom of the screen: Call, WhatsApp, Enquire.
  * Hidden from the md breakpoint upwards.
  */
 export function StickyContactBar() {
   const phone = offices[0].phones[0];
   const tel = `tel:${phone.replace(/[^\d+]/g, '')}`;
   const wa = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    'Hello, I would like to book a consultation.'
+    'Hello, I would like to make an enquiry.'
   )}`;
 
   const base =
@@ -36,7 +36,7 @@ export function StickyContactBar() {
       </a>
       <Link href="/contact" className={`${base} bg-accent text-accent-foreground hover:bg-accent/90`}>
         <CalendarCheck className="h-4 w-4" />
-        Book
+        Enquire
       </Link>
     </nav>
   );

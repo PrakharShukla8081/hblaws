@@ -19,6 +19,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
+import { AssociateCard } from '@/components/shared/AssociateCard';
 import { ServiceCard } from '@/components/shared/ServiceCard';
 import { ContactForm } from '@/components/shared/ContactForm';
 
@@ -29,12 +30,15 @@ import {
 } from '@/components/shared/Animations';
 
 import {
+  associates,
+  practiceAreas,
   services,
   stats,
   whySelectUs,
   contactEmail,
 } from '@/lib/data';
 
+import { publishedInsights } from '@/lib/insights';
 import { SectionLabel } from '@/components/shared/SectionLabel';
 import { AnimatedCounter } from '@/components/shared/AnimatedCounter';
 
@@ -119,23 +123,23 @@ export default function Home() {
               delay={0.05}
               className="mb-6 text-xs font-bold uppercase tracking-[0.14em] text-accent"
             >
-              Welcome to H&B Legal and Consultant
+              H&B Legal and Consultant
             </FadeIn>
 
             <SplitHeading
-              highlight="Justice"
+              highlight="Counsel"
               className="font-display text-3xl font-bold leading-[1.08] text-balance sm:text-4xl md:text-6xl lg:text-[clamp(2.5rem,5vw,4rem)]"
             >
-              Attorneys Fighting For Your Justice
+              Litigation and Advisory Counsel
             </SplitHeading>
 
             <FadeIn
               delay={0.25}
               className="mt-6 max-w-2xl text-base leading-relaxed text-primary-foreground/75 sm:text-lg md:text-xl"
             >
-              A full-service boutique law firm helping clients nationwide secure
-              relief from wrongful denials, with representation before District
-              Courts, Tribunals, High Courts, and the Supreme Court of India.
+              A full-service boutique law firm with offices in Delhi, Noida and
+              Mumbai, appearing before District Courts, Tribunals, High Courts and
+              the Supreme Court of India.
             </FadeIn>
 
             <FadeIn
@@ -147,8 +151,8 @@ export default function Home() {
                 size="lg"
                 className="w-full bg-accent text-accent-foreground hover:bg-accent/90 sm:w-auto"
               >
-                <Link href="/contact">
-                  Free Consultation
+                <Link href="/practice-areas">
+                  Explore Our Practice
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </MagneticButton>
@@ -170,8 +174,8 @@ export default function Home() {
                 variant="link"
                 className="w-full text-primary-foreground hover:text-accent sm:w-auto"
               >
-                <Link href="/practice-areas">
-                  Our Services
+                <Link href="/contact">
+                  Contact the Firm
                 </Link>
               </Button>
             </FadeIn>
@@ -188,19 +192,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== TRUST STATS ===== */}
+      {/* ===== FIRM FACTS ===== */}
 
       <section className="border-b border-primary-foreground/20 bg-primary text-primary-foreground">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
 
-          <StaggerGroup className="grid grid-cols-2 divide-x divide-primary-foreground/20 lg:grid-cols-3">
+          <StaggerGroup className="grid grid-cols-3 divide-x divide-primary-foreground/20">
 
             {stats.slice(0, 3).map((stat) => (
               <StaggerItem
                 key={stat.label}
-                className="px-4 py-8 text-center md:py-10"
+                className="px-2 py-8 text-center md:px-4 md:py-10"
               >
-                <p className="font-display text-3xl font-bold text-accent md:text-4xl">
+                <p className="font-display text-2xl font-bold text-accent sm:text-3xl md:text-4xl">
                   <AnimatedCounter
                     value={parseInt(stat.value, 10)}
                     suffix={stat.value.replace(/[0-9]/g, '')}
@@ -218,31 +222,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== WHY SELECT US ===== */}
+      {/* ===== OUR PRACTICE ===== */}
 
       <section className="section-pad">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
 
           <FadeIn className="mx-auto max-w-2xl text-center">
-            <SectionLabel number="01" label="WHY H&B" />
+            <SectionLabel number="01" label="OUR PRACTICE" />
 
             <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">
-              Why Select Us
+              Areas of Practice
             </h2>
 
             <p className="mt-3 text-muted-foreground">
-              With substantive legal expertise across disciplines, sectors, and
-              industries, we offer clients a single-point solution.
-            </p>
-
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
               The firm handles matters before District Courts, Judicial and
               Quasi-Judicial Forums, Tribunals, Commissions, High Courts and the
-              Supreme Court of India. We advise and assist clients in economic
-              offences, arbitration, service matters, tax, intellectual
-              property, constitutional matters, banking and finance, insurance,
-              real estate, debt recovery, oppression and mismanagement, and
-              other company law and insolvency related matters.
+              Supreme Court of India.
             </p>
           </FadeIn>
 
@@ -283,10 +278,26 @@ export default function Home() {
 
           </StaggerGroup>
 
+          <FadeIn className="mt-12 border-t border-border pt-10">
+            <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {practiceAreas.map((area) => (
+                <li key={area.slug} className="border-b border-border">
+                  <Link
+                    href={`/practice-areas/${area.slug}`}
+                    className="group flex min-h-12 items-center justify-between gap-4 py-3 text-sm font-medium text-primary transition-colors hover:text-accent-ink md:text-base"
+                  >
+                    {area.title}
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
+
         </div>
       </section>
 
-      {/* ===== SERVICES ===== */}
+      {/* ===== SECTORS ===== */}
 
       <section className="section-pad bg-secondary/50">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -305,8 +316,7 @@ export default function Home() {
               </h2>
 
               <p className="mt-3 text-muted-foreground">
-                Providing comprehensive legal services across diverse industries
-                and practice areas.
+                Industries in which the firm advises and represents clients.
               </p>
 
             </div>
@@ -339,6 +349,50 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== TEAM ===== */}
+
+      <section className="section-pad">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+
+          <FadeIn className="flex flex-col items-center justify-between gap-4 md:flex-row md:items-end">
+
+            <div className="max-w-2xl">
+
+              <SectionLabel
+                number="03"
+                label="THE TEAM"
+              />
+
+              <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">
+                Our Attorneys
+              </h2>
+
+            </div>
+
+            <Button
+              asChild
+              variant="outline"
+              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+            >
+              <Link href="/attorneys">
+                View All Attorneys
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+
+          </FadeIn>
+
+          <StaggerGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+            {associates.slice(0, 4).map((associate) => (
+              <AssociateCard key={associate.slug} associate={associate} />
+            ))}
+
+          </StaggerGroup>
+
+        </div>
+      </section>
+
       {/* ===== EDITORIAL IMAGES ===== */}
 
       <section className="section-pad border-t border-border">
@@ -346,7 +400,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 md:px-8">
 
           <SectionLabel
-            number="03"
+            number="04"
             label="THE PRACTICE"
           />
 
@@ -395,6 +449,58 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== INSIGHTS (shown only when an article is published) ===== */}
+
+      {publishedInsights.length > 0 && (
+        <section className="section-pad bg-secondary/50">
+          <div className="mx-auto max-w-7xl px-4 md:px-8">
+
+            <FadeIn className="flex flex-col items-center justify-between gap-4 md:flex-row md:items-end">
+
+              <div className="max-w-2xl">
+                <SectionLabel number="05" label="INSIGHTS" />
+                <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">
+                  Legal Insights
+                </h2>
+              </div>
+
+              <Button
+                asChild
+                variant="outline"
+                className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+              >
+                <Link href="/insights">
+                  View All Insights
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+
+            </FadeIn>
+
+            <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-3">
+              {publishedInsights.slice(0, 3).map((insight) => (
+                <StaggerItem key={insight.slug}>
+                  <Link href={`/insights/${insight.slug}`} className="block h-full">
+                    <Card className="h-full border-border p-6 transition-colors hover:border-primary">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">
+                        {insight.category}
+                      </p>
+                      <h3 className="mt-3 font-display text-lg font-bold text-primary">
+                        {insight.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                        {insight.excerpt}
+                      </p>
+                    </Card>
+                  </Link>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+
+          </div>
+        </section>
+      )}
+
       {/* ===== CONTACT ===== */}
 
       <section className="relative overflow-hidden bg-primary py-20 text-primary-foreground dark:bg-background md:py-28">
@@ -408,18 +514,18 @@ export default function Home() {
             <FadeIn>
 
               <SectionLabel
-                number="04"
+                number="06"
                 label="CONTACT"
                 tone="dark"
               />
 
               <h2 className="font-display text-3xl font-bold text-balance md:text-4xl">
-                Have Questions? Reach out via the form, call, or email us.
+                Contact the Firm
               </h2>
 
               <p className="mt-4 text-lg text-primary-foreground/75">
-                Our team is ready to help you navigate your legal challenges
-                with expertise and dedication.
+                To request an appointment or make an enquiry, use the form, call or
+                write to us by email.
               </p>
 
               <div className="mt-8 space-y-4">

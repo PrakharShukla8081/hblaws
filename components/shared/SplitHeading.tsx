@@ -28,7 +28,7 @@ export function SplitHeading({ children, className, highlight }: { children: str
   return (
     <h1 ref={ref} className={className}>
       {words.map((word, index) => (
-        <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
+        <span key={`${word}-${index}`} className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-bottom">
           <span data-split-word className="inline-block">
             <span className={word === highlight ? 'text-accent' : undefined}>{word}</span>
           </span>

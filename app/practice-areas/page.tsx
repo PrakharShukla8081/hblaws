@@ -1,6 +1,6 @@
 'use client';
 
-import * as Icons from 'lucide-react';
+import { getIcon } from '@/lib/icons';
 import Link from 'next/link';
 import { PageHero } from '@/components/shared/PageHero';
 import { FadeIn, StaggerGroup, StaggerItem } from '@/components/shared/Animations';
@@ -14,14 +14,12 @@ import {
 } from '@/components/ui/accordion';
 import { practiceAreas, whySelectUs, faqs } from '@/lib/data';
 
-type IconName = keyof typeof Icons;
-
 export default function PracticeAreasPage() {
   return (
     <>
       <PageHero
         title="Practice Areas"
-        subtitle="Comprehensive legal services across civil, corporate, criminal and alternate dispute resolution matters, delivered with expertise and dedication."
+        subtitle="Legal services across civil, corporate, criminal and alternate dispute resolution matters."
       />
 
       {/* Core practice areas */}
@@ -40,7 +38,7 @@ export default function PracticeAreasPage() {
 
           <StaggerGroup className="mt-12 grid gap-6 md:grid-cols-3">
             {whySelectUs.map((item) => {
-              const Icon = (Icons[item.icon as IconName] ?? Icons.Briefcase) as Icons.LucideIcon;
+              const Icon = getIcon(item.icon);
               return (
                 <StaggerItem key={item.title}>
                   <Card className="group h-full border-border transition-colors hover:border-primary">
@@ -65,23 +63,22 @@ export default function PracticeAreasPage() {
         </div>
       </section>
 
-      {/* Areas of expertise */}
+      {/* All practice areas */}
       <section className="bg-secondary/50 section-pad">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
           <FadeIn className="mx-auto max-w-2xl text-center">
-            <SectionLabel number="02" label="AREAS OF EXPERTISE" />
+            <SectionLabel number="02" label="ALL PRACTICE AREAS" />
             <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">
-              Areas of Expertise
+              Areas of Practice
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Our advocates are experienced in a comprehensive range of practice areas,
-              from family and criminal law to intellectual property and insolvency.
+              The firm practises in the following areas, from family and criminal law to intellectual property and insolvency.
             </p>
           </FadeIn>
 
           <StaggerGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {practiceAreas.map((area) => {
-              const Icon = (Icons[area.icon as IconName] ?? Icons.Briefcase) as Icons.LucideIcon;
+              const Icon = getIcon(area.icon);
               return (
                 <StaggerItem key={area.slug}>
                   <Link

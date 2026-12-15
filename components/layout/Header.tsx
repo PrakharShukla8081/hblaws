@@ -116,7 +116,7 @@ export function Header() {
             <Search aria-hidden="true" className="h-5 w-5" />
           </Button>
           <MagneticButton asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link href="/contact">Free Consultation</Link>
+            <Link href="/contact">Make an Enquiry</Link>
           </MagneticButton>
         </div>
 
@@ -148,7 +148,7 @@ export function Header() {
               <span className="sr-only">Open menu</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="max-w-[calc(100vw-2rem)] overflow-y-auto sm:w-[350px]">
+          <SheetContent side="right" className="max-w-[calc(100vw-2rem)] overflow-y-auto sm:w-[350px] [&>button:last-child]:hidden">
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             <div className="flex items-center justify-between border-b border-border pb-4">
               <Link href="/" className="flex items-center gap-2" onClick={() => setMobileOpen(false)}>
@@ -183,7 +183,7 @@ export function Header() {
             <div className="mt-6 border-t border-border pt-6">
               <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                 <Link href="/contact" onClick={() => setMobileOpen(false)}>
-                  Free Consultation
+                  Make an Enquiry
                 </Link>
               </Button>
             </div>

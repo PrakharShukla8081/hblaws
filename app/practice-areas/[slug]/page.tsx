@@ -80,15 +80,33 @@ export default async function PracticeAreaPage({ params }: Props) {
               {details.summary}
             </p>
 
+            <h3 className="mt-10 font-display text-xl font-bold text-primary">
+              Matters This Area Can Include
+            </h3>
+            <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+              {details.matters.map((matter) => (
+                <li
+                  key={matter}
+                  className="flex items-start gap-3 border-b border-border py-3 text-sm text-foreground md:text-base"
+                >
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  {matter}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted-foreground">
+              This is general information and not legal advice.
+            </p>
+
             <div className="mt-8 flex flex-wrap gap-3">
               <Button
                 asChild
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
-                <Link href="/contact">Book a Consultation</Link>
+                <Link href="/contact">Contact the Firm</Link>
               </Button>
               <Button asChild variant="outline" className="border-primary text-primary">
-                <Link href="/attorneys">Meet Our Attorneys</Link>
+                <Link href="/attorneys">Our Attorneys</Link>
               </Button>
             </div>
           </FadeIn>

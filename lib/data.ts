@@ -41,7 +41,7 @@ export const services: ServiceItem[] = [
     icon: 'Landmark',
     title: 'Banking & Financial Services',
     description:
-      'An industry-recognised team offering personalised, effective approaches that align business objectives with the intricacies of the Indian regulatory landscape.',
+      'Advice and representation on banking and financial services matters under the Indian regulatory framework.',
   },
   {
     slug: 'construction-real-estate',
@@ -55,14 +55,14 @@ export const services: ServiceItem[] = [
     icon: 'ShieldCheck',
     title: 'Insurance',
     description:
-      'Practical solutions and full compliance, backed by a clear understanding of the legal, transactional, regulatory and commercial issues affecting the Indian insurance industry.',
+      'Legal, transactional, regulatory and commercial issues affecting the Indian insurance industry.',
   },
   {
     slug: 'investment',
     icon: 'TrendingUp',
     title: 'Investment',
     description:
-      'Expert guidance on Indian and international investments across jurisdictions and market cycles, with investment solutions tailored to specific needs.',
+      'Legal advice on Indian and international investments, including transaction structure and documentation.',
   },
   {
     slug: 'education',
@@ -76,21 +76,21 @@ export const services: ServiceItem[] = [
     icon: 'Zap',
     title: 'Power and Resources',
     description:
-      'Tailored solutions across the power and resources space, including energy coverage, renewable energy technologies and stakeholder engagement.',
+      'Legal work in the power and resources sector, including energy coverage, renewable energy technologies and stakeholder engagement.',
   },
   {
     slug: 'information-technology',
     icon: 'Cpu',
     title: 'Information Technology',
     description:
-      'Comprehensive advisory from our Cyber Law and Information Technology professionals to help clients safeguard their digital assets.',
+      'Advice on cyber law and information technology matters, including the protection of digital assets.',
   },
   {
     slug: 'media-telecommunication',
     icon: 'Radio',
     title: 'Media & Telecommunication',
     description:
-      'Extensive experience and in-depth industry knowledge across both the regulatory and commercial sides of media and telecommunications.',
+      'Regulatory and commercial matters in media and telecommunications.',
   },
   {
     slug: 'healthcare-pharmaceuticals',
@@ -111,7 +111,7 @@ export const services: ServiceItem[] = [
     icon: 'Truck',
     title: 'Transportation & Logistics',
     description:
-      'Market insights and regulatory expertise in transportation and logistics operations, along with drafting and negotiation of transport and logistics contracts.',
+      'Regulatory matters in transportation and logistics operations, and the drafting and negotiation of transport and logistics contracts.',
   },
   {
     slug: 'travel-hospitality',
@@ -127,7 +127,7 @@ export const practiceAreas: PracticeArea[] = [
   { slug: 'business-law', title: 'Business Law', icon: 'Briefcase' },
   { slug: 'insurance-law', title: 'Insurance Law', icon: 'ShieldCheck' },
   { slug: 'criminal-law', title: 'Criminal Law', icon: 'Gavel' },
-  { slug: 'drug-offenses', title: 'Drug Offenses', icon: 'Pill' },
+  { slug: 'drug-offenses', title: 'NDPS Matters', icon: 'Pill' },
   { slug: 'fire-accident', title: 'Fire Accident', icon: 'Flame' },
   { slug: 'employment-law', title: 'Employment Law', icon: 'Users' },
   { slug: 'property-law', title: 'Property Law', icon: 'Building2' },
@@ -147,14 +147,14 @@ export const associates: Associate[] = [
     slug: 'bhoopesh-panday',
     name: 'Bhoopesh Panday',
     title: 'Founding Partner',
-    bio: 'Core expertise in criminal litigation including serious fraud matters; advises on public policy and government schemes; member of SCBA, DHCBA and other Bar associations.',
+    bio: 'Practises in criminal litigation including serious fraud matters; advises on public policy and government schemes; member of SCBA, DHCBA and other Bar associations.',
     initials: 'BP',
   },
   {
     slug: 'vinod-kumar-tiwari',
     name: 'Dr. Vinod Kumar Tiwari',
     title: 'Senior Partner',
-    bio: '30+ years in legal practice; Advocate-on-Record, Supreme Court of India; appeared in 2000+ Supreme Court cases; regularly appears before Delhi HC and Allahabad HC.',
+    bio: '30+ years in legal practice; Advocate-on-Record, Supreme Court of India; regularly appears before Delhi HC and Allahabad HC.',
     initials: 'VT',
   },
   {
@@ -175,28 +175,28 @@ export const associates: Associate[] = [
     slug: 'yashveer-sangwan',
     name: 'Yashveer Sangwan',
     title: 'Associate Partner',
-    bio: 'Expertise in international trade and business; has worked with lawmakers/parliamentarians on policy formulation; advises firms on securing funding.',
+    bio: 'Practises in international trade and business matters; has worked with lawmakers/parliamentarians on policy formulation; advises firms on securing funding.',
     initials: 'YS',
   },
   {
     slug: 'abhinav-deshwal',
     name: 'Abhinav Deshwal',
     title: 'Senior Associate',
-    bio: 'Graduate, O.P. Jindal Global University; member, Supreme Court & High Court Bar Association; assisted senior counsels in high-profile matters including the Ayodhya matter.',
+    bio: 'Graduate, O.P. Jindal Global University; member, Supreme Court & High Court Bar Association.',
     initials: 'AD',
   },
   {
     slug: 'kanishk',
     name: 'Kanishk',
     title: 'Senior Associate',
-    bio: 'Graduate, RMNLU Lucknow; expertise in criminal, matrimonial, and consumer disputes; practices before the Supreme Court, High Courts, District Courts, and Tribunals.',
+    bio: 'Graduate, RMNLU Lucknow; practises in criminal, matrimonial, and consumer disputes before the Supreme Court, High Courts, District Courts, and Tribunals.',
     initials: 'K',
   },
   {
     slug: 'kirti-ranjan',
     name: 'Kirti Ranjan',
     title: 'Associate',
-    bio: 'Expertise in civil & commercial disputes and IP matters; registered trademark attorney; handles patent, trademark, copyright, and design registrations.',
+    bio: 'Practises in civil & commercial disputes and IP matters; registered trademark attorney; handles patent, trademark, copyright, and design registrations.',
     initials: 'KR',
   },
   {
@@ -332,44 +332,44 @@ export const whySelectUs = [
   },
   {
     icon: 'ShieldAlert',
-    title: 'Criminal Matters Including White Collar Crimes',
+    title: 'Criminal Matters Including White-Collar Crime',
     description:
-      'Defense and prosecution in economic offences and organised crime, with experienced trial and appellate advocacy.',
+      'Defence and prosecution in economic offences and organised crime, at trial and on appeal.',
   },
   {
     icon: 'Handshake',
     title: 'Alternate Dispute Resolution',
     description:
-      'Pre-empting disputes through meticulous documentation and strategic ADR recourse to resolve conflicts efficiently.',
+      'Arbitration, mediation and conciliation, and documentation intended to reduce the risk of disputes.',
   },
 ];
 
+// Counted from the lists above, so the numbers always match the website.
 export const stats = [
-  { value: '2000+', label: 'Supreme Court Cases' },
-  { value: '3', label: 'Offices Across India' },
-  { value: '30+', label: 'Years Combined Experience' },
-  { value: '12', label: 'Legal Professionals' },
+  { value: String(practiceAreas.length), label: 'Practice Areas' },
+  { value: String(associates.length), label: 'Attorneys' },
+  { value: String(offices.length), label: 'Offices' },
 ];
 
 export const faqs = [
   {
     question: 'Do I need a lawyer to file a consumer complaint in India?',
     answer:
-      'While individuals can file consumer complaints pro se before a Consumer Forum, legal representation is strongly recommended for matters involving complex evidence, valuation of damages, or appeals. A lawyer ensures proper documentation, jurisdictional compliance, and effective argument presentation.',
+      'No. A consumer may file and present a complaint before a Consumer Commission in person, without engaging an advocate. Some consumers choose to be represented where the matter involves detailed evidence, valuation of loss or an appeal.',
   },
   {
     question: 'What is the difference between litigation and arbitration?',
     answer:
-      'Litigation involves resolving disputes through the public court system with a judge, following formal procedural rules. Arbitration is a private dispute resolution process where an impartial arbitrator renders a binding decision, typically faster and more confidential than court proceedings.',
+      'Litigation involves resolving disputes through the public court system with a judge, following formal procedural rules. Arbitration is a private dispute resolution process where an impartial arbitrator renders a binding decision, called an award. Parties usually agree to arbitration in their contract.',
   },
   {
     question: 'How long does a civil recovery suit typically take?',
     answer:
-      'Civil recovery suits in India generally take between 3 to 7 years depending on court backlog, complexity of evidence, and jurisdiction. Debt Recovery Tribunal proceedings may be faster under the SARFAESI Act, but timelines vary significantly by case specifics.',
+      'There is no fixed period. The time depends on the court, the evidence, the number of parties and any appeals. Some claims by banks and financial institutions are heard by Debts Recovery Tribunals, which follow a separate procedure.',
   },
   {
     question: 'What does an Advocate-on-Record do at the Supreme Court?',
     answer:
-      'An Advocate-on-Record (AOR) is the only advocate authorized to file and represent matters directly before the Supreme Court of India. They are responsible for the preparation, filing, and conduct of the case, and must pass a specialized examination conducted by the Supreme Court.',
+      'An Advocate-on-Record (AOR) is an advocate registered with the Supreme Court of India who is entitled to file cases and documents there on behalf of a party. Other advocates may argue a matter on the instructions of an AOR. Registration requires passing an examination conducted by the Supreme Court.',
   },
 ];

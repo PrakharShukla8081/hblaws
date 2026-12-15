@@ -50,9 +50,8 @@ export function CookieBanner() {
           <div className="flex items-start gap-3">
             <Cookie className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
             <p className="text-sm text-muted-foreground">
-              This website stores a few small items in your browser to remember your
-              preferences, such as the colour theme and your acknowledgement of our
-              disclaimer. We do not use advertising or tracking cookies. Read our{' '}
+              This website stores a few small items in your browser to remember that you
+              have acknowledged our disclaimer and this notice. We do not use advertising or tracking cookies. Read our{' '}
               <Link href="/privacy-policy" className="font-medium text-primary underline">
                 Privacy Policy
               </Link>

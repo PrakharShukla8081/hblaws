@@ -23,7 +23,7 @@ export default function AttorneysPage() {
     <>
       <PageHero
         title="Our Attorneys"
-        subtitle="A team of experienced and energetic legal professionals dedicated to providing high-quality, multi-faceted legal services."
+        subtitle="The partners and associates of the firm."
       />
 
       <section className="section-pad">
@@ -31,12 +31,11 @@ export default function AttorneysPage() {
           <FadeIn className="mx-auto max-w-2xl text-center">
             <SectionLabel number="01" label="THE TEAM" />
             <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">
-              Meet Our Legal Team
+              Partners and Associates
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Our attorneys bring decades of combined experience across civil, criminal,
-              corporate, and commercial practice areas, with appearances before the
-              Supreme Court, High Courts, and various tribunals.
+              Our attorneys practise in civil, criminal, corporate and commercial matters
+              before the Supreme Court, High Courts and tribunals.
             </p>
           </FadeIn>
 

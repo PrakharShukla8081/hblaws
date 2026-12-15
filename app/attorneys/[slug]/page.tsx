@@ -98,7 +98,7 @@ export default async function AttorneyPage({ params }: Props) {
                   asChild
                   className="bg-primary text-primary-foreground hover:bg-primary/90"
                 >
-                  <Link href="/contact">Book a Consultation</Link>
+                  <Link href="/contact">Contact the Firm</Link>
                 </Button>
                 <Button asChild variant="outline" className="border-primary text-primary">
                   <a href={`mailto:${contactEmail}`}>

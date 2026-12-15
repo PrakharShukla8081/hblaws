@@ -31,5 +31,5 @@ export function AnimatedCounter({
     return () => media.revert();
   }, { dependencies: [suffix, value], scope: ref });
 
-  return <span ref={ref}>0{suffix}</span>;
+  return <span ref={ref}>{value}{suffix}</span>;
 }

@@ -6,7 +6,6 @@ import { Footer } from '@/components/layout/Footer';
 import { StickyContactBar } from '@/components/layout/StickyContactBar';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { DisclaimerModal } from '@/components/layout/DisclaimerModal';
-import { ThemeProvider } from '@/components/shared/ThemeProvider';
 import { MotionProvider } from '@/components/shared/MotionProvider';
 import { PageTransition } from '@/components/shared/PageTransition';
 import { SmoothScrollProvider } from '@/components/shared/SmoothScrollProvider';
@@ -33,11 +32,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: '/' },
   title: {
-    default: 'H&B Legal and Consultant — Attorneys Fighting For Your Justice',
+    default: 'H&B Legal and Consultant — Litigation and Advisory Counsel',
     template: '%s | H&B Legal and Consultant',
   },
   description:
-    'A full-service boutique law firm helping clients nationwide secure relief from wrongful denials, with representation before District Courts, Tribunals, High Courts, and the Supreme Court of India.',
+    'H&B Legal and Consultant is a full-service boutique law firm with offices in Delhi, Noida and Mumbai. The firm appears before District Courts, Tribunals, High Courts and the Supreme Court of India.',
   keywords: [
     'law firm India',
     'Supreme Court lawyer',
@@ -47,7 +46,7 @@ export const metadata: Metadata = {
     'H&B Legal',
   ],
   openGraph: {
-    title: 'H&B Legal and Consultant — Attorneys Fighting For Your Justice',
+    title: 'H&B Legal and Consultant — Litigation and Advisory Counsel',
     description:
       'A full-service boutique law firm with representation before District Courts, Tribunals, High Courts, and the Supreme Court of India.',
     type: 'website',
@@ -75,17 +74,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
+      data-palette="navy"
       className={`${inter.variable} ${sora.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var value=localStorage.getItem('hb-theme')||'sage:light';var parts=value.split(':');var palette=['navy','sage','mono','maroon'].indexOf(parts[0])>-1?parts[0]:'sage';var mode=parts[1]==='dark'?'dark':'light';var root=document.documentElement;root.dataset.palette=palette;root.classList.toggle('dark',palette!=='sage'&&mode==='dark')}catch(error){document.documentElement.dataset.palette='sage';document.documentElement.classList.remove('dark')}})()",
-          }}
-        />
-      </head>
       <body className="font-body antialiased pb-14 md:pb-0">
         <a
           href="#main-content"
@@ -96,7 +87,6 @@ export default function RootLayout({
         <JsonLd data={organizationSchema()} />
         <MotionProvider>
           <SmoothScrollProvider>
-            <ThemeProvider>
               <ScrollProgress />
             <Header />
             <main id="main-content" tabIndex={-1} className="outline-none">
@@ -107,7 +97,6 @@ export default function RootLayout({
             <CookieBanner />
             <DisclaimerModal />
             <Toaster />
-            </ThemeProvider>
           </SmoothScrollProvider>
         </MotionProvider>
       </body>

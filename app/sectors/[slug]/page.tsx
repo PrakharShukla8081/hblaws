@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import * as Icons from 'lucide-react';
+import { getIcon } from '@/lib/icons';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { PageHero } from '@/components/shared/PageHero';
@@ -15,8 +15,6 @@ import { Button } from '@/components/ui/button';
 import { services } from '@/lib/data';
 
 type Props = { params: Promise<{ slug: string }> };
-type IconName = keyof typeof Icons;
-
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -37,7 +35,7 @@ export default async function SectorPage({ params }: Props) {
   const sector = services.find((x) => x.slug === slug);
   if (!sector) notFound();
 
-  const Icon = (Icons[sector.icon as IconName] ?? Icons.Briefcase) as Icons.LucideIcon;
+  const Icon = getIcon(sector.icon);
   const others = services.filter((x) => x.slug !== sector.slug).slice(0, 3);
 
   return (
@@ -87,7 +85,7 @@ export default async function SectorPage({ params }: Props) {
                 asChild
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
               >
-                <Link href="/contact">Book a Consultation</Link>
+                <Link href="/contact">Contact the Firm</Link>
               </Button>
               <Button asChild variant="outline" className="border-primary text-primary">
                 <Link href="/attorneys">Meet Our Attorneys</Link>

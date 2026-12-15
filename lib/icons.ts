@@ -1,0 +1,62 @@
+import {
+  Award,
+  Briefcase,
+  Building2,
+  Coins,
+  Copyright,
+  Cpu,
+  FileText,
+  Flame,
+  Gavel,
+  GraduationCap,
+  Handshake,
+  HeartPulse,
+  Landmark,
+  Pill,
+  Plane,
+  Radio,
+  Receipt,
+  Scale,
+  ScrollText,
+  ShieldAlert,
+  ShieldCheck,
+  TrendingUp,
+  Truck,
+  Users,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
+
+// Only the icons named in lib/data.ts. Importing the whole icon set adds a lot of JavaScript.
+// If you use a new icon name in lib/data.ts, add it here too.
+const icons: Record<string, LucideIcon> = {
+  Award,
+  Briefcase,
+  Building2,
+  Coins,
+  Copyright,
+  Cpu,
+  FileText,
+  Flame,
+  Gavel,
+  GraduationCap,
+  Handshake,
+  HeartPulse,
+  Landmark,
+  Pill,
+  Plane,
+  Radio,
+  Receipt,
+  Scale,
+  ScrollText,
+  ShieldAlert,
+  ShieldCheck,
+  TrendingUp,
+  Truck,
+  Users,
+  Zap,
+};
+
+export function getIcon(name: string, fallback: LucideIcon = Briefcase): LucideIcon {
+  return icons[name] ?? fallback;
+}

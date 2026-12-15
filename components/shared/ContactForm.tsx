@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Loader2, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -65,7 +66,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
       if (res.ok && data.ok) {
         toast({
           title: 'Message sent',
-          description: 'We will get back to you within 24 hours.',
+          description: 'Thank you. The firm has received your enquiry.',
         });
         setForm(emptyForm);
         setErrors({});
@@ -100,10 +101,10 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
       {showHeading && (
         <div className="mb-2">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">
-            Booking an Appointment
+            Enquiries
           </p>
           <h3 className="mt-1 font-display text-2xl font-bold text-primary">
-            Free Consultation
+            Request an Appointment
           </h3>
         </div>
       )}
@@ -220,6 +221,15 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
         />
         {errors.message && <p className="text-xs text-destructive">{errors.message}</p>}
       </div>
+
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        Please do not send confidential documents or details through this form. To see how we
+        handle what you submit, read our{' '}
+        <Link href="/privacy-policy" className="font-medium text-primary underline">
+          Privacy Policy
+        </Link>
+        .
+      </p>
 
       <Button
         type="submit"

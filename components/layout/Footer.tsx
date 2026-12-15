@@ -99,13 +99,12 @@ export function Footer() {
             <span className="flex flex-col leading-none">
               <span className="font-display text-2xl font-bold text-primary-foreground">H&B</span>
               <span className="text-[10px] uppercase tracking-[0.18em] text-primary-foreground/60">
-                and Consultant
+                Legal and Consultant
               </span>
             </span>
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-primary-foreground/70">
-            A full-service boutique law firm providing high-quality, multi-faceted legal
-            services across a spectrum of complex legal issues.
+            A full-service boutique law firm with offices in Delhi, Noida and Mumbai.
           </p>
         </div>
 

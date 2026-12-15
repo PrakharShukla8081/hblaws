@@ -18,7 +18,7 @@ export default function ContactPage() {
     <>
       <PageHero
         title="Contact Us"
-        subtitle="Reach out to discuss your legal matter. Our team is ready to provide the guidance and representation you need."
+        subtitle="Office addresses, telephone numbers and the enquiry form."
       />
 
       {/* Contact info + form */}
@@ -32,7 +32,7 @@ export default function ContactPage() {
                 Send a Message
               </h2>
               <p className="mt-2 text-muted-foreground">
-                Fill out the form below and we&apos;ll get back to you within 24 hours.
+                Use the form below to make an enquiry or request an appointment.
               </p>
               <div className="mt-6">
                 <ContactForm />

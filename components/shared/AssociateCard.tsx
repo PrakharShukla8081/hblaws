@@ -16,9 +16,9 @@ export function AssociateCard({ associate }: { associate: Associate }) {
             slug={associate.slug}
             name={associate.name}
             initials={associate.initials}
-            className="h-64 rounded-t-xl"
+            className="aspect-[3/2] rounded-t-xl"
           />
-          <CardContent className="p-5">
+          <CardContent className="p-5 pt-5 md:p-5 md:pt-5">
             <h3 className="font-display text-lg font-bold text-primary">{associate.name}</h3>
             <p className="text-xs font-bold uppercase tracking-wider text-primary">{associate.title}</p>
             <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted-foreground">

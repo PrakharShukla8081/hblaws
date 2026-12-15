@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Accreditations — Professional Recognition',
+  title: 'Accreditations — Memberships and Appointments',
   description:
-    'H&B Legal and Consultant is recognized for professionalism, ethics, and client satisfaction. Our attorneys hold memberships before India\'s most prestigious legal bodies.',
+    'Bar association memberships, registrations and appointments held by attorneys of H&B Legal and Consultant.',
   alternates: { canonical: '/accreditations' },
 };
 
