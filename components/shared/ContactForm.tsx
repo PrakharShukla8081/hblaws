@@ -17,6 +17,8 @@ const emptyForm = {
   email: '',
   phone: '',
   subject: '',
+  preferredDate: '',
+  preferredMode: '',
   message: '',
 };
 
@@ -25,6 +27,9 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [website, setWebsite] = useState(''); // honeypot, must stay empty
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  const minDate = today.toISOString().slice(0, 10);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -166,6 +171,40 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
             className={errors.subject ? 'border-destructive' : ''}
           />
           {errors.subject && <p className="text-xs text-destructive">{errors.subject}</p>}
+        </div>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="preferredDate">Preferred date</Label>
+          <Input
+            id="preferredDate"
+            type="date"
+            min={minDate}
+            value={form.preferredDate}
+            onChange={(e) => update('preferredDate', e.target.value)}
+            className={errors.preferredDate ? 'border-destructive' : ''}
+          />
+          {errors.preferredDate && (
+            <p className="text-xs text-destructive">{errors.preferredDate}</p>
+          )}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="preferredMode">Preferred mode</Label>
+          <select
+            id="preferredMode"
+            value={form.preferredMode}
+            onChange={(e) => update('preferredMode', e.target.value)}
+            className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <option value="">No preference</option>
+            <option value="Office visit">Office visit</option>
+            <option value="Phone call">Phone call</option>
+            <option value="Video call">Video call</option>
+          </select>
+          {errors.preferredMode && (
+            <p className="text-xs text-destructive">{errors.preferredMode}</p>
+          )}
         </div>
       </div>
 

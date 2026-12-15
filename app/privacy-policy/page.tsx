@@ -132,7 +132,8 @@ export default function PrivacyPolicyPage() {
           <LegalSection title="Links to other websites">
             <p>
               Our website links to services such as maps and WhatsApp. Those services have
-              their own privacy policies, and we are not responsible for them.
+              their own privacy policies, and we are not responsible for them. If you choose
+              to load a map on the contact page, your browser connects to Google to display it.
             </p>
           </LegalSection>
 

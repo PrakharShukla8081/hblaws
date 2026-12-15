@@ -6,6 +6,7 @@ export const dynamic = 'force-dynamic';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[\d\s+\-()]{10,15}$/;
+const PREFERRED_MODES = ['Office visit', 'Phone call', 'Video call'];
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -33,6 +34,8 @@ export async function POST(req: Request) {
   const email = String(body.email ?? '').trim();
   const phone = String(body.phone ?? '').trim();
   const subject = String(body.subject ?? '').trim();
+  const preferredDate = String(body.preferredDate ?? '').trim();
+  const preferredMode = String(body.preferredMode ?? '').trim();
   const message = String(body.message ?? '').trim();
 
   const errors: Record<string, string> = {};
@@ -40,6 +43,28 @@ export async function POST(req: Request) {
   if (!EMAIL_RE.test(email) || email.length > 254) errors.email = 'Please enter a valid email';
   if (phone && !PHONE_RE.test(phone)) errors.phone = 'Please enter a valid phone number';
   if (subject.length < 3 || subject.length > 150) errors.subject = 'Please enter a subject';
+  if (preferredDate) {
+    const dateParts = preferredDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const date = dateParts
+      ? new Date(Number(dateParts[1]), Number(dateParts[2]) - 1, Number(dateParts[3]))
+      : null;
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+      now.getDate()
+    ).padStart(2, '0')}`;
+    if (
+      !dateParts ||
+      date?.getFullYear() !== Number(dateParts[1]) ||
+      date?.getMonth() !== Number(dateParts[2]) - 1 ||
+      date?.getDate() !== Number(dateParts[3]) ||
+      preferredDate < today
+    ) {
+      errors.preferredDate = 'Please enter a valid date that is not in the past';
+    }
+  }
+  if (preferredMode && !PREFERRED_MODES.includes(preferredMode)) {
+    errors.preferredMode = 'Please select a valid preferred mode';
+  }
   if (message.length < 10 || message.length > 5000) {
     errors.message = 'Message must be between 10 and 5000 characters';
   }
@@ -53,6 +78,8 @@ export async function POST(req: Request) {
     `Email: ${email}`,
     `Phone: ${phone || '-'}`,
     `Subject: ${subject}`,
+    `Preferred date: ${preferredDate || '-'}`,
+    `Preferred mode: ${preferredMode || '-'}`,
     '',
     message,
   ].join('\n');
@@ -65,6 +92,8 @@ export async function POST(req: Request) {
         <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
         <tr><td><strong>Phone</strong></td><td>${escapeHtml(phone || '-')}</td></tr>
         <tr><td><strong>Subject</strong></td><td>${escapeHtml(subject)}</td></tr>
+        <tr><td><strong>Preferred date</strong></td><td>${escapeHtml(preferredDate || '-')}</td></tr>
+        <tr><td><strong>Preferred mode</strong></td><td>${escapeHtml(preferredMode || '-')}</td></tr>
       </table>
       <p style="margin:16px 0 4px"><strong>Message</strong></p>
       <p style="white-space:pre-wrap;margin:0">${escapeHtml(message)}</p>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Building, MessageCircle, Navigation } from 'lucide-react';
 import { PageHero } from '@/components/shared/PageHero';
 import { ContactForm } from '@/components/shared/ContactForm';
@@ -11,6 +12,8 @@ import { SectionLabel } from '@/components/shared/SectionLabel';
 import { OpenStatus } from '@/components/shared/OpenStatus';
 
 export default function ContactPage() {
+  const [visibleMaps, setVisibleMaps] = useState<Record<string, boolean>>({});
+
   return (
     <>
       <PageHero
@@ -132,18 +135,6 @@ export default function ContactPage() {
             {offices.map((office) => (
               <StaggerItem key={office.city}>
                 <Card className="h-full overflow-hidden border-border transition-colors hover:border-primary">
-                  {/* Map embed */}
-                  <div className="relative h-48 overflow-hidden bg-muted">
-                    <iframe
-                      title={`${office.city} office map`}
-                      src={`https://maps.google.com/maps?q=${encodeURIComponent(
-                        office.mapQuery
-                      )}&output=embed`}
-                      className="h-full w-full"
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                    />
-                  </div>
                   <CardContent className="p-5">
                     <div className="mb-3 flex items-center gap-2">
                       <Building className="h-5 w-5 text-accent" />
@@ -177,7 +168,29 @@ export default function ContactPage() {
                         <Navigation className="h-4 w-4 shrink-0 text-accent" />
                         Get Directions
                       </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleMaps((maps) => ({ ...maps, [office.city]: true }))
+                        }
+                        className="font-medium text-primary underline transition-colors hover:text-accent"
+                      >
+                        Show map
+                      </button>
                     </div>
+                    {visibleMaps[office.city] && (
+                      <div className="relative mt-4 h-48 overflow-hidden bg-muted">
+                        <iframe
+                          title={`Map of ${office.label}`}
+                          src={`https://www.google.com/maps?q=${encodeURIComponent(
+                            office.mapQuery
+                          )}&output=embed`}
+                          className="h-full w-full"
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                        />
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </StaggerItem>
