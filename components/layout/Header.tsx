@@ -5,17 +5,19 @@ import { useGSAP } from '@gsap/react';
 import { useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { navLinks } from '@/lib/data';
 import { gsap } from '@/lib/gsap';
 import { MagneticButton } from '@/components/shared/MagneticButton';
+import { SiteSearch } from '@/components/layout/SiteSearch';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === '/';
   const isTransparent = isHome && !scrolled;
@@ -102,11 +104,34 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-2 lg:flex">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Search the site"
+            className="text-primary-foreground"
+            onClick={() => setSearchOpen(true)}
+          >
+            <Search aria-hidden="true" className="h-5 w-5" />
+          </Button>
           <MagneticButton asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Link href="/contact">Free Consultation</Link>
           </MagneticButton>
         </div>
+
+        {/* Mobile search + menu */}
+        <div className="flex items-center gap-1 lg:hidden">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          aria-label="Search the site"
+          className="h-11 w-11 text-primary-foreground"
+          onClick={() => setSearchOpen(true)}
+        >
+          <Search aria-hidden="true" className="h-5 w-5" />
+        </Button>
 
         {/* Mobile menu */}
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -164,7 +189,9 @@ export function Header() {
             </div>
           </SheetContent>
         </Sheet>
+        </div>
       </div>
+      <SiteSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }
