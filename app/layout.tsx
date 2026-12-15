@@ -7,12 +7,12 @@ import { StickyContactBar } from '@/components/layout/StickyContactBar';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { DisclaimerModal } from '@/components/layout/DisclaimerModal';
 import { ThemeProvider } from '@/components/shared/ThemeProvider';
-import { ThemeSwitcher } from '@/components/shared/ThemeSwitcher';
 import { MotionProvider } from '@/components/shared/MotionProvider';
 import { PageTransition } from '@/components/shared/PageTransition';
 import { SmoothScrollProvider } from '@/components/shared/SmoothScrollProvider';
 import { ScrollProgress } from '@/components/shared/ScrollProgress';
 import { JsonLd } from '@/components/shared/JsonLd';
+import { Toaster } from '@/components/ui/toaster';
 import { organizationSchema } from '@/lib/schema';
 import { allowIndexing, bingVerification, googleVerification, siteName, siteUrl } from '@/lib/site';
 
@@ -104,9 +104,9 @@ export default function RootLayout({
             </main>
             <Footer />
             <StickyContactBar />
-            <ThemeSwitcher />
             <CookieBanner />
             <DisclaimerModal />
+            <Toaster />
             </ThemeProvider>
           </SmoothScrollProvider>
         </MotionProvider>

@@ -14,15 +14,16 @@ import { siteName } from '@/lib/site';
 import { Button } from '@/components/ui/button';
 import { services } from '@/lib/data';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 type IconName = keyof typeof Icons;
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const s = services.find((x) => x.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const s = services.find((x) => x.slug === slug);
   if (!s) return { title: 'Sector not found' };
   return {
     title: `${s.title} \u2014 Sectors | ${siteName}`,
@@ -31,8 +32,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function SectorPage({ params }: Props) {
-  const sector = services.find((x) => x.slug === params.slug);
+export default async function SectorPage({ params }: Props) {
+  const { slug } = await params;
+  const sector = services.find((x) => x.slug === slug);
   if (!sector) notFound();
 
   const Icon = (Icons[sector.icon as IconName] ?? Icons.Briefcase) as Icons.LucideIcon;

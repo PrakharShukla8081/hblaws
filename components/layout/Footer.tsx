@@ -8,10 +8,6 @@ import {
   Phone,
   Clock,
   MapPin,
-  Linkedin,
-  Twitter,
-  Facebook,
-  Instagram,
   ArrowRight,
 } from 'lucide-react';
 import { offices, practiceAreas, contactEmail, businessHours, footerLinks } from '@/lib/data';
@@ -111,17 +107,6 @@ export function Footer() {
             A full-service boutique law firm providing high-quality, multi-faceted legal
             services across a spectrum of complex legal issues.
           </p>
-          <div className="mt-5 flex gap-3">
-            {[Linkedin, Twitter, Facebook, Instagram].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                className="flex h-11 w-11 items-center justify-center border border-primary-foreground/20 text-primary-foreground/70 transition-colors hover:border-accent hover:text-accent"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
         </div>
 
         {/* Practice areas */}
@@ -133,7 +118,7 @@ export function Footer() {
             {practiceAreas.slice(0, 8).map((area) => (
               <li key={area.title}>
                 <Link
-                  href="/practice-areas"
+                  href={`/practice-areas/${area.slug}`}
                   className="text-sm text-primary-foreground/70 transition-colors hover:text-accent"
                 >
                   {area.title}

@@ -62,7 +62,7 @@ export function Header() {
             <span
               className={cn(
                 'font-display text-xl font-bold tracking-tight transition-colors sm:text-2xl',
-                isTransparent ? 'text-primary-foreground' : 'text-primary'
+                'text-primary-foreground'
               )}
             >
               H&B
@@ -70,7 +70,7 @@ export function Header() {
             <span
               className={cn(
                 'text-[10px] uppercase tracking-[0.18em] transition-colors',
-                isTransparent ? 'text-primary-foreground/70' : 'text-muted-foreground'
+                'text-primary-foreground/70'
               )}
             >
               LEGAL AND CONSULTANT
@@ -141,7 +141,7 @@ export function Header() {
               size="icon"
               className={cn(
                 'h-11 w-11 lg:hidden',
-                isTransparent ? 'text-primary-foreground hover:bg-primary-foreground/10' : 'text-primary hover:bg-primary/10'
+                isTransparent ? 'text-primary-foreground hover:bg-primary-foreground/10' : 'text-primary-foreground hover:bg-primary/10'
               )}
             >
               <Menu className="h-6 w-6" />

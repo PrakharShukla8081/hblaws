@@ -358,7 +358,7 @@ export default function Home() {
 
                 <img
                   src="/images/home-1.jpg"
-                  alt="H&B Legal principal office, Delhi"
+                  alt="Illustration of a colonnade"
                   loading="lazy"
                   className="aspect-[4/3] w-full rounded-xl object-cover shadow-sm"
                 />
@@ -366,7 +366,7 @@ export default function Home() {
               </ImageReveal>
 
               <figcaption className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                Delhi · Principal Office
+                Courts · Tribunals
               </figcaption>
 
             </figure>
@@ -377,7 +377,7 @@ export default function Home() {
 
                 <img
                   src="/images/home-2.jpg"
-                  alt="Counsel at work"
+                  alt="Illustration of law books, papers and a pen"
                   loading="lazy"
                   className="aspect-[4/3] w-full rounded-xl object-cover shadow-sm"
                 />
@@ -385,7 +385,7 @@ export default function Home() {
               </ImageReveal>
 
               <figcaption className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                Counsel · At Work
+                Research · Drafting
               </figcaption>
 
             </figure>

@@ -14,14 +14,15 @@ import { siteName } from '@/lib/site';
 import { Button } from '@/components/ui/button';
 import { associates, contactEmail, offices } from '@/lib/data';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return associates.map((a) => ({ slug: a.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const a = associates.find((x) => x.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const a = associates.find((x) => x.slug === slug);
   if (!a) return { title: 'Attorney not found' };
   return {
     title: `${a.name} \u2014 ${a.title} | ${siteName}`,
@@ -30,8 +31,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function AttorneyPage({ params }: Props) {
-  const attorney = associates.find((x) => x.slug === params.slug);
+export default async function AttorneyPage({ params }: Props) {
+  const { slug } = await params;
+  const attorney = associates.find((x) => x.slug === slug);
   if (!attorney) notFound();
 
   const others = associates.filter((x) => x.slug !== attorney.slug).slice(0, 3);

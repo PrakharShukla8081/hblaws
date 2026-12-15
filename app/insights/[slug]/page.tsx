@@ -7,14 +7,15 @@ import { articleSchema, breadcrumbSchema } from '@/lib/schema';
 import { publishedInsights } from '@/lib/insights';
 import { siteName } from '@/lib/site';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return publishedInsights.map((insight) => ({ slug: insight.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const insight = publishedInsights.find((item) => item.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const insight = publishedInsights.find((item) => item.slug === slug);
   if (!insight) return { title: `Insights | ${siteName}` };
   return {
     title: `${insight.title} \u2014 Insights | ${siteName}`,
@@ -23,8 +24,9 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function InsightPage({ params }: Props) {
-  const insight = publishedInsights.find((item) => item.slug === params.slug);
+export default async function InsightPage({ params }: Props) {
+  const { slug } = await params;
+  const insight = publishedInsights.find((item) => item.slug === slug);
   if (!insight) notFound();
 
   const path = `/insights/${insight.slug}`;

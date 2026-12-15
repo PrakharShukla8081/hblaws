@@ -24,12 +24,22 @@ export function DisclaimerModal() {
 
   const handleAgree = () => {
     localStorage.setItem('hb-disclaimer-ack', 'true');
+    window.dispatchEvent(new Event('hb-disclaimer-accepted'));
     setOpen(false);
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-lg border-primary/20">
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (nextOpen) setOpen(true);
+      }}
+    >
+      <DialogContent
+        className="max-w-lg border-primary/20 [&>button:last-child]:hidden"
+        onEscapeKeyDown={(event) => event.preventDefault()}
+        onPointerDownOutside={(event) => event.preventDefault()}
+      >
         <DialogHeader>
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
             <Scale className="h-7 w-7 text-primary" />

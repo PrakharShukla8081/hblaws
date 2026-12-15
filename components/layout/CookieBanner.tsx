@@ -9,11 +9,31 @@ export function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const dismissed = localStorage.getItem('hb-cookie-consent');
-    if (!dismissed) {
-      const timer = setTimeout(() => setVisible(true), 1500);
-      return () => clearTimeout(timer);
+    const showBanner = () => {
+      if (
+        localStorage.getItem('hb-disclaimer-ack') !== 'true' ||
+        localStorage.getItem('hb-cookie-consent')
+      ) {
+        return undefined;
+      }
+      return setTimeout(() => setVisible(true), 1500);
+    };
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const handleDisclaimerAccepted = () => {
+      if (timer) clearTimeout(timer);
+      timer = showBanner();
+    };
+
+    window.addEventListener('hb-disclaimer-accepted', handleDisclaimerAccepted);
+    if (localStorage.getItem('hb-disclaimer-ack') === 'true') {
+      timer = showBanner();
     }
+
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('hb-disclaimer-accepted', handleDisclaimerAccepted);
+    };
   }, []);
 
   const handleDismiss = () => {

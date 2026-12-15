@@ -14,27 +14,29 @@ import { Card } from '@/components/ui/card';
 import { practiceAreas } from '@/lib/data';
 import { practiceDetails } from '@/lib/practice-details';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return practiceAreas.map((area) => ({ slug: area.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const area = practiceAreas.find((item) => item.slug === params.slug);
-  const details = practiceDetails[params.slug];
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const area = practiceAreas.find((item) => item.slug === slug);
+  const details = practiceDetails[slug];
   if (!area || !details) notFound();
 
   return {
     title: `${area.title} \u2014 Practice Areas | ${siteName}`,
     description: details.summary,
-    alternates: { canonical: `/practice-areas/${params.slug}` },
+    alternates: { canonical: `/practice-areas/${slug}` },
   };
 }
 
-export default function PracticeAreaPage({ params }: Props) {
-  const area = practiceAreas.find((item) => item.slug === params.slug);
-  const details = practiceDetails[params.slug];
+export default async function PracticeAreaPage({ params }: Props) {
+  const { slug } = await params;
+  const area = practiceAreas.find((item) => item.slug === slug);
+  const details = practiceDetails[slug];
   if (!area || !details) notFound();
 
   const others = practiceAreas.filter((item) => item.slug !== area.slug).slice(0, 6);
