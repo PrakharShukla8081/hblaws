@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Linkedin, Mail, Phone } from 'lucide-react';
 import { PageHero } from '@/components/shared/PageHero';
+import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { AttorneyPhoto } from '@/components/shared/AttorneyPhoto';
 import { AssociateCard } from '@/components/shared/AssociateCard';
 import { FadeIn, StaggerGroup } from '@/components/shared/Animations';
@@ -50,6 +51,15 @@ export default function AttorneyPage({ params }: Props) {
 
       <section className="section-pad">
         <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="mb-4">
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                { label: 'Attorneys', href: '/attorneys' },
+                { label: attorney.name },
+              ]}
+            />
+          </div>
           <Link
             href="/attorneys"
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent"

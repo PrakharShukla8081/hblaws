@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { PageHero } from '@/components/shared/PageHero';
+import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { FadeIn, StaggerGroup } from '@/components/shared/Animations';
 import { SectionLabel } from '@/components/shared/SectionLabel';
 import { JsonLd } from '@/components/shared/JsonLd';
@@ -51,6 +52,15 @@ export default function PracticeAreaPage({ params }: Props) {
 
       <section className="section-pad">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
+          <div className="mb-4">
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                { label: 'Practice Areas', href: '/practice-areas' },
+                { label: area.title },
+              ]}
+            />
+          </div>
           <Link
             href="/practice-areas"
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent"

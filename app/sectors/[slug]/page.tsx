@@ -4,6 +4,7 @@ import * as Icons from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { PageHero } from '@/components/shared/PageHero';
+import { Breadcrumbs } from '@/components/shared/Breadcrumbs';
 import { ServiceCard } from '@/components/shared/ServiceCard';
 import { FadeIn, StaggerGroup } from '@/components/shared/Animations';
 import { SectionLabel } from '@/components/shared/SectionLabel';
@@ -50,6 +51,15 @@ export default function SectorPage({ params }: Props) {
 
       <section className="section-pad">
         <div className="mx-auto max-w-4xl px-4 md:px-8">
+          <div className="mb-4">
+            <Breadcrumbs
+              items={[
+                { label: 'Home', href: '/' },
+                { label: 'Sectors', href: '/sectors' },
+                { label: sector.title },
+              ]}
+            />
+          </div>
           <Link
             href="/sectors"
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent"
