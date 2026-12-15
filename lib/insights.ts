@@ -63,3 +63,10 @@ export const insights: Insight[] = [
 export const publishedInsights = insights
   .filter((insight) => insight.published)
   .sort((a, b) => b.date.localeCompare(a.date));
+
+export function formatInsightDate(date: string): string {
+  return new Intl.DateTimeFormat('en-IN', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(date));
+}

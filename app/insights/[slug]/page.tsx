@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/shared/JsonLd';
 import { PageHero } from '@/components/shared/PageHero';
 import { articleSchema, breadcrumbSchema } from '@/lib/schema';
-import { publishedInsights } from '@/lib/insights';
+import { formatInsightDate, publishedInsights } from '@/lib/insights';
 import { siteName } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -52,7 +52,7 @@ export default async function InsightPage({ params }: Props) {
       <PageHero title={insight.title} subtitle={insight.category} />
       <article className="section-pad">
         <div className="mx-auto max-w-3xl space-y-6 px-4 md:px-8">
-          <p className="text-sm text-muted-foreground">{insight.date}</p>
+          <p className="text-sm text-muted-foreground">{formatInsightDate(insight.date)}</p>
           <p className="text-lg leading-relaxed text-muted-foreground">{insight.excerpt}</p>
           <div className="space-y-5 text-muted-foreground">
             {insight.body.map((block, index) => {

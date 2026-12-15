@@ -20,6 +20,11 @@ export type Associate = {
   bio: string;
   initials: string;
   linkedin?: string;
+  qualifications?: string;
+  enrolmentNumber?: string;
+  enrolmentDate?: string;
+  stateBarCouncil?: string;
+  barAssociations?: string;
 };
 
 export type Accreditation = {

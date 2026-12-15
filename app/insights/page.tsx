@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { PageHero } from '@/components/shared/PageHero';
-import { publishedInsights } from '@/lib/insights';
+import { formatInsightDate, publishedInsights } from '@/lib/insights';
 
 export default function InsightsPage() {
   return (
@@ -15,7 +15,7 @@ export default function InsightsPage() {
               {publishedInsights.map((insight) => (
                 <article key={insight.slug} className="border-b border-border/60 pb-6">
                   <p className="text-sm text-muted-foreground">
-                                        {insight.category} &middot; {insight.date}
+                                        {insight.category} &middot; {formatInsightDate(insight.date)}
                   </p>
                   <h2 className="mt-2 font-display text-2xl font-bold text-primary">
                     <Link

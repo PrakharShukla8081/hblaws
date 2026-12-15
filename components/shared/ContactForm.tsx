@@ -133,7 +133,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
             placeholder="Your name"
             className={errors.name ? 'border-destructive' : ''}
           />
-          {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+          {errors.name && <p role="alert" className="text-xs text-destructive">{errors.name}</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="email">Your Email *</Label>
@@ -145,7 +145,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
             placeholder="you@example.com"
             className={errors.email ? 'border-destructive' : ''}
           />
-          {errors.email && <p className="text-xs text-destructive">{errors.email}</p>}
+          {errors.email && <p role="alert" className="text-xs text-destructive">{errors.email}</p>}
         </div>
       </div>
 
@@ -160,7 +160,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
             placeholder="+91 98765 43210"
             className={errors.phone ? 'border-destructive' : ''}
           />
-          {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
+          {errors.phone && <p role="alert" className="text-xs text-destructive">{errors.phone}</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="subject">Subject *</Label>
@@ -171,7 +171,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
             placeholder="e.g. Property dispute"
             className={errors.subject ? 'border-destructive' : ''}
           />
-          {errors.subject && <p className="text-xs text-destructive">{errors.subject}</p>}
+          {errors.subject && <p role="alert" className="text-xs text-destructive">{errors.subject}</p>}
         </div>
       </div>
 
@@ -187,7 +187,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
             className={errors.preferredDate ? 'border-destructive' : ''}
           />
           {errors.preferredDate && (
-            <p className="text-xs text-destructive">{errors.preferredDate}</p>
+            <p role="alert" className="text-xs text-destructive">{errors.preferredDate}</p>
           )}
         </div>
         <div className="space-y-2">
@@ -204,7 +204,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
             <option value="Video call">Video call</option>
           </select>
           {errors.preferredMode && (
-            <p className="text-xs text-destructive">{errors.preferredMode}</p>
+            <p role="alert" className="text-xs text-destructive">{errors.preferredMode}</p>
           )}
         </div>
       </div>
@@ -219,7 +219,7 @@ export function ContactForm({ showHeading = true }: ContactFormProps) {
           rows={5}
           className={errors.message ? 'border-destructive' : ''}
         />
-        {errors.message && <p className="text-xs text-destructive">{errors.message}</p>}
+        {errors.message && <p role="alert" className="text-xs text-destructive">{errors.message}</p>}
       </div>
 
       <p className="text-xs leading-relaxed text-muted-foreground">

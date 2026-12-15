@@ -38,6 +38,13 @@ export default async function AttorneyPage({ params }: Props) {
 
   const others = associates.filter((x) => x.slug !== attorney.slug).slice(0, 3);
   const phone = offices[0]?.phones?.[0];
+  const profileDetails = [
+    { label: 'Qualifications', value: attorney.qualifications },
+    { label: 'Enrolment number', value: attorney.enrolmentNumber },
+    { label: 'Date of enrolment', value: attorney.enrolmentDate },
+    { label: 'State Bar Council', value: attorney.stateBarCouncil },
+    { label: 'Bar associations', value: attorney.barAssociations },
+  ].filter((detail): detail is { label: string; value: string } => Boolean(detail.value));
 
   return (
     <>
@@ -92,6 +99,20 @@ export default async function AttorneyPage({ params }: Props) {
               <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
                 {attorney.bio}
               </p>
+
+              {profileDetails.length > 0 && (
+                <dl className="mt-6 divide-y divide-border border-y border-border">
+                  {profileDetails.map((detail) => (
+                    <div
+                      key={detail.label}
+                      className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4"
+                    >
+                      <dt className="text-sm font-semibold text-primary">{detail.label}</dt>
+                      <dd className="text-sm text-foreground">{detail.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button
